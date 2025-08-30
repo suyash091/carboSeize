@@ -1,70 +1,101 @@
-# Getting Started with Create React App
+# Event App Design System Profile
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This repository contains a comprehensive JSON-based design system profile extracted from event app UI screenshots. The system is designed to help AI assistants and developers replicate the design consistently.
 
-## Available Scripts
+## Files Overview
 
-In the project directory, you can run:
+### 1. `design_system_profile.json`
+The core design system containing:
+- **Color Palette**: Primary (coral, navy), neutrals, and semantic colors
+- **Typography**: Font families, size scale, and text styles
+- **Spacing**: Consistent spacing units and scale
+- **Border Radius**: From sharp to organic shapes
+- **Shadows**: Elevation system
+- **Components**: Detailed specs for buttons, cards, inputs, navigation, etc.
+- **Layouts**: Screen-specific structures
+- **Patterns**: Organic shapes, floating elements, colorful accents
+- **Animations**: Transitions and micro-interactions
+- **Guidelines**: Design principles and dos/don'ts
 
-### `npm start`
+### 2. `component_templates.json`
+Detailed component structures including:
+- **Onboarding Screen**: With organic backgrounds and character illustrations
+- **Event List Screen**: Scrollable cards with search functionality
+- **Event Detail Screen**: Hero images with comprehensive event information
+- **Bottom Navigation**: Fixed navigation with floating action button
+- **Interaction States**: Hover, active, and disabled states for all components
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 3. `implementation_guide.json`
+Practical implementation details:
+- **CSS Framework** recommendations
+- **React Component** structures and props
+- **Layout Patterns**: Mobile-first responsive design
+- **Icon System**: Sizes and usage guidelines
+- **Organic Shapes**: Multiple implementation methods
+- **Color Usage**: Hierarchy and distribution
+- **Micro-interactions**: Detailed animation specs
+- **Accessibility**: WCAG compliance guidelines
+- **Performance**: Optimization strategies
+- **Code Examples**: Ready-to-use React and CSS snippets
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Design Characteristics
 
-### `npm test`
+### Visual Style
+- **Modern & Playful**: Organic shapes, bright colors, rounded corners
+- **High Contrast**: Clear visual hierarchy with dark navy on light backgrounds
+- **Depth**: Strategic use of shadows for elevation
+- **Movement**: Subtle animations and transitions
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Key Elements
+1. **Organic Blob Shapes**: Used as decorative backgrounds
+2. **Coral CTAs**: Distinctive call-to-action buttons
+3. **Card-based Layouts**: Information organized in rounded cards
+4. **Avatar Groups**: Overlapping circular avatars for attendees
+5. **Bottom Navigation**: Dark navy with centered FAB
 
-### `npm run build`
+## Usage in Cursor/AI Development
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+To use these profiles in Cursor or other AI-assisted development:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Reference the design tokens from `design_system_profile.json` for consistent styling
+2. Use `component_templates.json` as blueprints for building UI components
+3. Follow `implementation_guide.json` for best practices and code examples
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Example Usage:
+```javascript
+// When building a button component, reference:
+// design_system_profile.json → components.button
+// component_templates.json → specific button implementations
+// implementation_guide.json → React component structure
 
-### `npm run eject`
+const Button = ({ variant = 'primary', children, ...props }) => {
+  const styles = {
+    primary: 'bg-coral text-white hover:bg-coral-dark',
+    secondary: 'bg-navy text-white hover:bg-navy-dark',
+    // ... other variants from the design system
+  };
+  
+  return (
+    <button 
+      className={`px-6 py-3 rounded-xl font-semibold transition-all ${styles[variant]}`}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+};
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Color Palette Quick Reference
+- **Primary Coral**: `#FF6B6B`
+- **Dark Navy**: `#2B2D42`
+- **Cream Background**: `#FDEAE5`
+- **Pure White**: `#FFFFFF`
+- **Accent Yellow**: `#FFD93D`
+- **Accent Purple**: `#6C5CE7`
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Contributing
+When adding new components or patterns:
+1. Maintain consistency with existing design tokens
+2. Update all three JSON files appropriately
+3. Include implementation examples where relevant

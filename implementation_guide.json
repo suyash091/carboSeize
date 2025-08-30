@@ -1,0 +1,216 @@
+{
+  "implementationGuide": {
+    "overview": "This guide provides specific implementation details for replicating the event app design system",
+    "cssFramework": {
+      "recommended": "Tailwind CSS or CSS-in-JS (styled-components/emotion)",
+      "utilities": {
+        "shadows": {
+          "shadow-sm": "0 2px 4px rgba(0, 0, 0, 0.05)",
+          "shadow-md": "0 4px 8px rgba(0, 0, 0, 0.08)",
+          "shadow-lg": "0 8px 16px rgba(0, 0, 0, 0.12)",
+          "shadow-xl": "0 16px 32px rgba(0, 0, 0, 0.16)",
+          "shadow-coral": "0 4px 12px rgba(255, 107, 107, 0.4)"
+        },
+        "animations": {
+          "transition-all": "transition: all 0.3s ease",
+          "transition-transform": "transition: transform 0.3s ease",
+          "hover-lift": "hover:transform: translateY(-2px)",
+          "active-press": "active:transform: translateY(0)"
+        }
+      }
+    },
+    "reactComponents": {
+      "structure": {
+        "Button": {
+          "props": ["variant", "size", "isLoading", "isDisabled", "onClick"],
+          "variants": ["primary", "secondary", "outline", "floating"],
+          "sizes": ["sm", "md", "lg"]
+        },
+        "Card": {
+          "props": ["variant", "padding", "onClick", "isInteractive"],
+          "variants": ["elevated", "flat", "interactive"]
+        },
+        "Avatar": {
+          "props": ["src", "alt", "size", "isGroup", "overlap"],
+          "sizes": ["sm", "md", "lg", "xl"]
+        },
+        "Input": {
+          "props": ["type", "placeholder", "value", "onChange", "error", "icon"],
+          "types": ["text", "search", "email", "password"]
+        },
+        "Tag": {
+          "props": ["variant", "text", "icon", "onClick"],
+          "variants": ["default", "interested", "active"]
+        }
+      }
+    },
+    "layoutPatterns": {
+      "mobileFirst": {
+        "breakpoints": {
+          "sm": "640px",
+          "md": "768px",
+          "lg": "1024px",
+          "xl": "1280px"
+        },
+        "containerMaxWidth": "1200px",
+        "safePadding": {
+          "mobile": "20px",
+          "tablet": "32px",
+          "desktop": "40px"
+        }
+      },
+      "navigation": {
+        "mobile": {
+          "type": "bottom-fixed",
+          "height": "80px",
+          "safeAreaBottom": "env(safe-area-inset-bottom)"
+        },
+        "desktop": {
+          "type": "sidebar",
+          "width": "260px"
+        }
+      },
+      "scrollBehavior": {
+        "smoothScroll": true,
+        "scrollPadding": "100px",
+        "stickyElements": {
+          "header": "top: 0",
+          "navigation": "bottom: 0"
+        }
+      }
+    },
+    "iconSystem": {
+      "library": "Lucide React, Heroicons, or custom SVG",
+      "sizes": {
+        "xs": "16px",
+        "sm": "20px",
+        "md": "24px",
+        "lg": "32px"
+      },
+      "strokeWidth": "2px",
+      "usage": {
+        "navigation": "24px, white/coral when active",
+        "buttons": "20px, match text color",
+        "inputs": "20px, gray-500",
+        "cards": "16px, gray-400"
+      }
+    },
+    "organicShapes": {
+      "implementation": {
+        "method1_svg": {
+          "description": "Use SVG paths for precise control",
+          "example": "<svg viewBox='0 0 100 100'><path d='M30,10 Q70,20 90,50 T50,90 Q10,70 30,10' fill='#2B2D42'/></svg>"
+        },
+        "method2_css": {
+          "description": "Use CSS border-radius with asymmetric values",
+          "example": "border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%"
+        },
+        "method3_clipPath": {
+          "description": "Use CSS clip-path for complex shapes",
+          "example": "clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%)"
+        }
+      },
+      "animation": {
+        "morphing": "Use CSS animations or Framer Motion to morph between shapes",
+        "floating": "Apply subtle translateY and scale animations",
+        "rotation": "Slow rotation for background elements (360deg over 20s)"
+      }
+    },
+    "colorUsage": {
+      "hierarchy": {
+        "primary": {
+          "coral": "CTAs, active states, important actions",
+          "usage": "10-15% of interface"
+        },
+        "secondary": {
+          "darkNavy": "Navigation, headers, text",
+          "usage": "30-40% of interface"
+        },
+        "neutral": {
+          "cream": "Backgrounds, large areas",
+          "white": "Cards, content areas",
+          "usage": "40-50% of interface"
+        },
+        "accent": {
+          "various": "Decorative elements, illustrations",
+          "usage": "5-10% of interface"
+        }
+      }
+    },
+    "microInteractions": {
+      "buttonPress": {
+        "scale": "0.98",
+        "duration": "150ms",
+        "easing": "ease-out"
+      },
+      "cardHover": {
+        "scale": "1.02",
+        "shadow": "increase by 2x",
+        "duration": "300ms",
+        "easing": "ease-in-out"
+      },
+      "fabPulse": {
+        "animation": "pulse 2s infinite",
+        "keyframes": {
+          "0%": "transform: scale(1)",
+          "50%": "transform: scale(1.05)",
+          "100%": "transform: scale(1)"
+        }
+      },
+      "confetti": {
+        "trigger": "on success actions",
+        "duration": "3s",
+        "particles": "20-30",
+        "gravity": "0.3",
+        "colors": ["#FF6B6B", "#FFD93D", "#6C5CE7", "#4CAF50"]
+      }
+    },
+    "accessibility": {
+      "colorContrast": {
+        "textOnLight": "minimum 4.5:1",
+        "textOnDark": "minimum 4.5:1",
+        "interactiveElements": "minimum 3:1"
+      },
+      "touchTargets": {
+        "minimum": "44x44px",
+        "recommended": "48x48px",
+        "spacing": "8px minimum between targets"
+      },
+      "focusStates": {
+        "style": "2px solid outline",
+        "color": "#FF6B6B",
+        "offset": "2px"
+      }
+    },
+    "performanceOptimizations": {
+      "images": {
+        "format": "WebP with JPEG fallback",
+        "lazyLoading": true,
+        "placeholder": "blur or skeleton",
+        "optimization": "responsive sizes"
+      },
+      "animations": {
+        "useGPU": "transform and opacity only",
+        "willChange": "auto",
+        "reducedMotion": "respect prefers-reduced-motion"
+      },
+      "rendering": {
+        "virtualizeList": "for long event lists",
+        "memoization": "for complex components",
+        "codeSpitting": "route-based"
+      }
+    }
+  },
+  "codeExamples": {
+    "organicBackground": {
+      "css": ".organic-bg {\n  position: absolute;\n  width: 150%;\n  height: 150%;\n  background-color: #2B2D42;\n  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;\n  transform: rotate(-15deg);\n  animation: morph 20s ease-in-out infinite;\n}\n\n@keyframes morph {\n  0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }\n  50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }\n}",
+      "react": "const OrganicShape = ({ color, size, rotation }) => (\n  <div\n    className=\"absolute animate-morph\"\n    style={{\n      backgroundColor: color,\n      width: size,\n      height: size,\n      transform: `rotate(${rotation}deg)`,\n      borderRadius: '30% 70% 70% 30% / 30% 30% 70% 70%'\n    }}\n  />\n)"
+    },
+    "eventCard": {
+      "react": "const EventCard = ({ image, date, title, location, attendees, isInterested }) => {\n  return (\n    <motion.div\n      className=\"bg-white rounded-2xl p-4 shadow-md hover:shadow-lg transition-all cursor-pointer\"\n      whileHover={{ scale: 1.02 }}\n      whileTap={{ scale: 0.98 }}\n    >\n      <div className=\"flex gap-4\">\n        <img\n          src={image}\n          alt={title}\n          className=\"w-24 h-24 rounded-2xl object-cover\"\n        />\n        <div className=\"flex-1\">\n          <p className=\"text-xs text-gray-500 uppercase mb-1\">{date}</p>\n          <h3 className=\"text-lg font-semibold text-navy mb-2\">{title}</h3>\n          <p className=\"text-sm text-gray-500 flex items-center gap-1\">\n            <MapPin size={16} />\n            {location}\n          </p>\n          <div className=\"flex items-center justify-between mt-3\">\n            <AvatarGroup users={attendees} max={3} />\n            {isInterested && (\n              <span className=\"bg-navy text-white px-3 py-1 rounded-full text-xs font-medium\">\n                Interested\n              </span>\n            )}\n          </div>\n        </div>\n      </div>\n    </motion.div>\n  );\n}"
+    },
+    "floatingActionButton": {
+      "react": "const FloatingActionButton = ({ onClick }) => {\n  return (\n    <motion.button\n      className=\"fixed bottom-24 left-1/2 -translate-x-1/2 w-14 h-14 bg-coral text-white rounded-full shadow-coral flex items-center justify-center\"\n      whileHover={{ scale: 1.1 }}\n      whileTap={{ scale: 0.9 }}\n      animate={{ y: [0, -5, 0] }}\n      transition={{ repeat: Infinity, duration: 2 }}\n      onClick={onClick}\n    >\n      <Plus size={24} />\n    </motion.button>\n  );\n}"
+    }
+  }
+}
