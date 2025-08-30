@@ -1,0 +1,442 @@
+{
+  "componentTemplates": {
+    "onboardingScreen": {
+      "structure": {
+        "container": {
+          "display": "flex",
+          "flexDirection": "column",
+          "height": "100vh",
+          "backgroundColor": "#FDEAE5",
+          "position": "relative",
+          "overflow": "hidden"
+        },
+        "illustrationArea": {
+          "flex": "1",
+          "position": "relative",
+          "display": "flex",
+          "alignItems": "center",
+          "justifyContent": "center"
+        },
+        "organicBackground": {
+          "position": "absolute",
+          "top": "-20%",
+          "right": "-10%",
+          "width": "150%",
+          "height": "150%",
+          "backgroundColor": "#2B2D42",
+          "borderRadius": "30% 70% 70% 30% / 30% 30% 70% 70%",
+          "transform": "rotate(-15deg)"
+        },
+        "decorativeElements": {
+          "confetti": {
+            "position": "absolute",
+            "scattered": true,
+            "colors": ["#FF6B6B", "#FFD93D", "#6C5CE7", "#4CAF50"],
+            "shapes": ["rectangle", "circle", "triangle"],
+            "rotation": "random(-45deg, 45deg)"
+          }
+        },
+        "character": {
+          "position": "relative",
+          "zIndex": "10",
+          "illustration": {
+            "style": "flat",
+            "colors": {
+              "skin": "#F4B5A0",
+              "clothing": "#FF6B6B",
+              "accent": "#FFD93D"
+            }
+          }
+        },
+        "contentArea": {
+          "padding": "32px",
+          "maxWidth": "400px",
+          "marginBottom": "32px"
+        },
+        "heading": {
+          "fontSize": "32px",
+          "fontWeight": "700",
+          "lineHeight": "1.2",
+          "color": "#2B2D42",
+          "marginBottom": "16px"
+        },
+        "description": {
+          "fontSize": "16px",
+          "lineHeight": "1.5",
+          "color": "#4A4A4A",
+          "marginBottom": "32px"
+        },
+        "ctaButton": {
+          "width": "auto",
+          "padding": "16px 32px",
+          "backgroundColor": "#FF6B6B",
+          "color": "#FFFFFF",
+          "borderRadius": "12px",
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "border": "none",
+          "cursor": "pointer",
+          "display": "flex",
+          "alignItems": "center",
+          "gap": "8px",
+          "transition": "all 0.3s ease"
+        }
+      }
+    },
+    "eventListScreen": {
+      "structure": {
+        "container": {
+          "backgroundColor": "#FFFFFF",
+          "minHeight": "100vh",
+          "paddingBottom": "100px"
+        },
+        "header": {
+          "padding": "20px",
+          "display": "flex",
+          "justifyContent": "space-between",
+          "alignItems": "center"
+        },
+        "menuIcon": {
+          "width": "24px",
+          "height": "24px",
+          "color": "#2B2D42"
+        },
+        "notificationIcon": {
+          "width": "24px",
+          "height": "24px",
+          "backgroundColor": "#2B2D42",
+          "color": "#FFFFFF",
+          "borderRadius": "8px",
+          "padding": "8px"
+        },
+        "titleSection": {
+          "padding": "0 20px 16px"
+        },
+        "mainTitle": {
+          "fontSize": "28px",
+          "fontWeight": "700",
+          "color": "#2B2D42",
+          "marginBottom": "8px"
+        },
+        "searchBar": {
+          "width": "100%",
+          "padding": "12px 16px",
+          "backgroundColor": "#F8F8F8",
+          "borderRadius": "12px",
+          "border": "none",
+          "fontSize": "16px",
+          "display": "flex",
+          "alignItems": "center",
+          "gap": "12px"
+        },
+        "sectionHeader": {
+          "display": "flex",
+          "justifyContent": "space-between",
+          "alignItems": "center",
+          "padding": "16px 20px",
+          "fontSize": "18px",
+          "fontWeight": "600",
+          "color": "#2B2D42"
+        },
+        "eventCard": {
+          "backgroundColor": "#FFFFFF",
+          "borderRadius": "20px",
+          "overflow": "hidden",
+          "marginBottom": "16px",
+          "marginHorizontal": "20px",
+          "boxShadow": "0 4px 8px rgba(0, 0, 0, 0.08)",
+          "display": "flex",
+          "gap": "16px",
+          "padding": "16px"
+        },
+        "eventImage": {
+          "width": "100px",
+          "height": "100px",
+          "borderRadius": "16px",
+          "objectFit": "cover"
+        },
+        "eventInfo": {
+          "flex": "1",
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": "8px"
+        },
+        "eventDate": {
+          "fontSize": "12px",
+          "color": "#8A8A8A",
+          "textTransform": "uppercase"
+        },
+        "eventTitle": {
+          "fontSize": "18px",
+          "fontWeight": "600",
+          "color": "#2B2D42"
+        },
+        "eventLocation": {
+          "fontSize": "14px",
+          "color": "#8A8A8A",
+          "display": "flex",
+          "alignItems": "center",
+          "gap": "4px"
+        },
+        "attendeeAvatars": {
+          "display": "flex",
+          "marginTop": "8px"
+        },
+        "avatar": {
+          "width": "32px",
+          "height": "32px",
+          "borderRadius": "50%",
+          "border": "2px solid #FFFFFF",
+          "marginLeft": "-8px",
+          "position": "relative"
+        },
+        "interestedTag": {
+          "backgroundColor": "#2B2D42",
+          "color": "#FFFFFF",
+          "padding": "6px 12px",
+          "borderRadius": "20px",
+          "fontSize": "12px",
+          "fontWeight": "500",
+          "alignSelf": "flex-start"
+        }
+      }
+    },
+    "eventDetailScreen": {
+      "structure": {
+        "container": {
+          "backgroundColor": "#FFFFFF",
+          "minHeight": "100vh"
+        },
+        "header": {
+          "position": "absolute",
+          "top": "0",
+          "left": "0",
+          "right": "0",
+          "padding": "20px",
+          "display": "flex",
+          "justifyContent": "space-between",
+          "alignItems": "center",
+          "zIndex": "10"
+        },
+        "backButton": {
+          "width": "40px",
+          "height": "40px",
+          "backgroundColor": "rgba(255, 255, 255, 0.9)",
+          "borderRadius": "12px",
+          "display": "flex",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "backdropFilter": "blur(10px)"
+        },
+        "moreButton": {
+          "width": "40px",
+          "height": "40px",
+          "backgroundColor": "rgba(255, 255, 255, 0.9)",
+          "borderRadius": "12px",
+          "display": "flex",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "backdropFilter": "blur(10px)"
+        },
+        "heroImage": {
+          "width": "100%",
+          "height": "40vh",
+          "objectFit": "cover",
+          "borderRadius": "0 0 24px 24px"
+        },
+        "contentArea": {
+          "padding": "24px",
+          "marginTop": "-24px",
+          "backgroundColor": "#FFFFFF",
+          "borderRadius": "24px 24px 0 0",
+          "position": "relative"
+        },
+        "eventTypeLabel": {
+          "fontSize": "12px",
+          "color": "#8A8A8A",
+          "textTransform": "uppercase",
+          "marginBottom": "8px"
+        },
+        "eventTitle": {
+          "fontSize": "28px",
+          "fontWeight": "700",
+          "color": "#2B2D42",
+          "marginBottom": "16px"
+        },
+        "eventMeta": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": "12px",
+          "marginBottom": "24px"
+        },
+        "metaItem": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": "8px",
+          "fontSize": "14px",
+          "color": "#4A4A4A"
+        },
+        "metaIcon": {
+          "width": "20px",
+          "height": "20px",
+          "color": "#8A8A8A"
+        },
+        "divider": {
+          "height": "1px",
+          "backgroundColor": "#E5E5E5",
+          "margin": "24px 0"
+        },
+        "sectionTitle": {
+          "fontSize": "18px",
+          "fontWeight": "600",
+          "color": "#2B2D42",
+          "marginBottom": "12px"
+        },
+        "description": {
+          "fontSize": "16px",
+          "lineHeight": "1.6",
+          "color": "#4A4A4A",
+          "marginBottom": "24px"
+        },
+        "attendeeSection": {
+          "marginBottom": "24px"
+        },
+        "attendeeList": {
+          "display": "flex",
+          "alignItems": "center",
+          "gap": "12px"
+        },
+        "attendeeAvatars": {
+          "display": "flex"
+        },
+        "addButton": {
+          "width": "40px",
+          "height": "40px",
+          "borderRadius": "50%",
+          "border": "2px dashed #E5E5E5",
+          "backgroundColor": "transparent",
+          "display": "flex",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "color": "#8A8A8A",
+          "fontSize": "20px"
+        },
+        "createEventButton": {
+          "width": "100%",
+          "padding": "16px",
+          "backgroundColor": "#FF6B6B",
+          "color": "#FFFFFF",
+          "borderRadius": "16px",
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "border": "none",
+          "textAlign": "center",
+          "marginTop": "32px"
+        }
+      }
+    },
+    "bottomNavigation": {
+      "structure": {
+        "container": {
+          "position": "fixed",
+          "bottom": "0",
+          "left": "0",
+          "right": "0",
+          "backgroundColor": "#2B2D42",
+          "borderRadius": "24px 24px 0 0",
+          "padding": "16px 8px 24px",
+          "display": "flex",
+          "justifyContent": "space-around",
+          "alignItems": "center",
+          "boxShadow": "0 -4px 16px rgba(0, 0, 0, 0.1)"
+        },
+        "navItem": {
+          "flex": "1",
+          "display": "flex",
+          "flexDirection": "column",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "padding": "8px",
+          "borderRadius": "12px",
+          "transition": "all 0.3s ease"
+        },
+        "navIcon": {
+          "width": "24px",
+          "height": "24px",
+          "color": "#FFFFFF",
+          "opacity": "0.7",
+          "transition": "all 0.3s ease"
+        },
+        "activeNavIcon": {
+          "opacity": "1",
+          "color": "#FF6B6B"
+        },
+        "floatingActionButton": {
+          "position": "absolute",
+          "bottom": "32px",
+          "left": "50%",
+          "transform": "translateX(-50%)",
+          "width": "56px",
+          "height": "56px",
+          "backgroundColor": "#FF6B6B",
+          "borderRadius": "50%",
+          "display": "flex",
+          "alignItems": "center",
+          "justifyContent": "center",
+          "boxShadow": "0 4px 12px rgba(255, 107, 107, 0.4)",
+          "color": "#FFFFFF",
+          "fontSize": "24px"
+        }
+      }
+    }
+  },
+  "interactionStates": {
+    "buttons": {
+      "default": {
+        "transform": "translateY(0)",
+        "boxShadow": "0 2px 4px rgba(0, 0, 0, 0.1)"
+      },
+      "hover": {
+        "transform": "translateY(-2px)",
+        "boxShadow": "0 4px 8px rgba(0, 0, 0, 0.15)"
+      },
+      "active": {
+        "transform": "translateY(0)",
+        "boxShadow": "0 1px 2px rgba(0, 0, 0, 0.1)"
+      },
+      "disabled": {
+        "opacity": "0.5",
+        "cursor": "not-allowed"
+      }
+    },
+    "cards": {
+      "default": {
+        "transform": "scale(1)",
+        "boxShadow": "0 4px 8px rgba(0, 0, 0, 0.08)"
+      },
+      "hover": {
+        "transform": "scale(1.02)",
+        "boxShadow": "0 8px 16px rgba(0, 0, 0, 0.12)"
+      },
+      "active": {
+        "transform": "scale(0.98)",
+        "boxShadow": "0 2px 4px rgba(0, 0, 0, 0.08)"
+      }
+    },
+    "inputs": {
+      "default": {
+        "backgroundColor": "#F8F8F8",
+        "border": "1px solid transparent"
+      },
+      "focus": {
+        "backgroundColor": "#FFFFFF",
+        "border": "1px solid #FF6B6B",
+        "boxShadow": "0 0 0 3px rgba(255, 107, 107, 0.1)"
+      },
+      "error": {
+        "border": "1px solid #F44336",
+        "backgroundColor": "#FFF5F5"
+      }
+    }
+  }
+}
